@@ -3,9 +3,9 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10243e">
-<title>CambioFácil - Conversor de divisas</title>
+<title>CambioFácil</title>
 <style>
 :root {
   --navy:#10243e;
@@ -16,164 +16,114 @@
   --muted:#718096;
   --border:#e2e8f0;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  padding:20px 14px;
-  min-height:100vh;
-  background:var(--bg);
-  font-family:Arial,Helvetica,sans-serif;
-  color:var(--navy);
+*{box-sizing:border-box}
+body{
+  margin:0;padding:18px 13px;min-height:100vh;
+  background:var(--bg);font-family:Arial,sans-serif;color:var(--navy)
 }
-.container {max-width:480px;margin:auto}
-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin:5px 0 22px;
+.container{max-width:480px;margin:auto}
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:5px 0 20px
 }
-.brand {display:flex;align-items:center;gap:10px}
-.logo {
-  background:var(--navy);
-  color:var(--turquoise);
-  border-radius:13px;
-  width:43px;height:43px;
-  display:grid;place-items:center;
-  font-size:23px;
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+  background:var(--navy);color:var(--turquoise);
+  border-radius:13px;width:43px;height:43px;
+  display:grid;place-items:center;font-size:23px
 }
-.brand h1 {font-size:21px;margin:0}
-.brand p {font-size:12px;color:var(--muted);margin:3px 0 0}
-#language {
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:9px 7px;
-  background:white;
-  color:var(--navy);
-  max-width:115px;
+.brand h1{font-size:21px;margin:0}
+.brand p{font-size:12px;color:var(--muted);margin:3px 0 0}
+#language{
+  border:1px solid var(--border);border-radius:10px;
+  padding:9px 6px;background:white;color:var(--navy)
 }
-.card {
-  background:white;
-  padding:22px 18px;
-  border-radius:20px;
-  box-shadow:0 7px 25px rgba(16,36,62,.07);
+.card{
+  background:white;padding:21px 17px;border-radius:20px;
+  box-shadow:0 7px 25px rgba(16,36,62,.07)
 }
-.eyebrow {
-  color:var(--turquoise);
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:1.5px;
-  margin:0 0 7px;
+.eyebrow{
+  color:var(--turquoise);font-size:11px;font-weight:bold;
+  letter-spacing:1.5px;margin:0 0 7px
 }
-h2 {font-size:22px;margin:0 0 5px}
-.subtitle {font-size:13px;color:var(--muted);margin:0 0 23px}
-label {
-  display:block;
-  font-size:11px;
-  font-weight:bold;
-  color:#65758a;
-  margin-bottom:9px;
-  letter-spacing:.5px;
+h2{font-size:22px;margin:0 0 5px}
+.subtitle{font-size:13px;color:var(--muted);margin:0 0 22px}
+label{
+  display:block;font-size:11px;font-weight:bold;
+  color:#65758a;margin-bottom:8px;letter-spacing:.5px
 }
-.amount {
-  width:100%;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:15px;
-  font-size:23px;
-  font-weight:bold;
-  color:var(--navy);
-  outline:none;
-  margin-bottom:20px;
+.amount,.search,.currency-select{
+  width:100%;border:1px solid var(--border);
+  border-radius:11px;background:white;color:var(--navy)
 }
-.amount:focus,.search:focus {border-color:var(--turquoise)}
-.currency-box {margin-bottom:13px}
-.search {
-  width:100%;
-  padding:10px 12px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  margin-bottom:7px;
-  font-size:13px;
-  outline:none;
+.amount{
+  padding:14px;font-size:23px;font-weight:bold;
+  outline:none;margin-bottom:19px
 }
-.currency-select {
-  width:100%;
-  padding:13px 10px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:#fff;
-  color:var(--navy);
-  font-size:14px;
+.search{padding:10px 12px;font-size:13px;margin-bottom:7px;outline:none}
+.currency-select{padding:13px 9px;font-size:14px}
+.amount:focus,.search:focus,.currency-select:focus{border-color:var(--turquoise)}
+.currency-box{margin-bottom:13px}
+.swap-wrap{display:flex;justify-content:center;margin:3px 0 13px}
+.swap{
+  width:42px;height:42px;border:0;border-radius:50%;
+  background:#e8faf7;color:#079c8e;font-size:22px;cursor:pointer
 }
-.swap-wrap {display:flex;justify-content:center;margin:5px 0 14px}
-.swap {
-  width:42px;height:42px;
-  border:0;border-radius:50%;
-  background:#e8faf7;
-  color:#079c8e;
-  font-size:22px;
-  cursor:pointer;
+.result{
+  margin-top:21px;background:var(--navy);color:white;
+  border-radius:16px;padding:19px 15px
 }
-.result {
-  margin-top:22px;
-  background:var(--navy);
-  color:white;
-  border-radius:16px;
-  padding:20px 16px;
+.result-label{color:#aabbd0;font-size:11px;letter-spacing:1px;font-weight:bold}
+.result-value{font-size:29px;font-weight:bold;margin:12px 0;overflow-wrap:anywhere}
+.rate{font-size:12px;color:#c5d3e2;line-height:1.6}
+.actions{display:flex;gap:8px;margin-top:15px}
+.action{
+  flex:1;padding:12px 7px;border:0;border-radius:10px;
+  font-weight:bold;cursor:pointer;background:#e8faf7;color:#087f75
 }
-.result-label {
-  color:#aabbd0;
-  font-size:11px;
-  letter-spacing:1px;
-  font-weight:bold;
+.action.primary{background:var(--turquoise);color:#082e38}
+.action:disabled{opacity:.5}
+.status{min-height:19px;font-size:12px;color:var(--muted);margin:12px 2px 0;line-height:1.5}
+.notice{
+  background:#f7fafc;border:1px solid var(--border);
+  padding:12px;border-radius:12px;margin-top:17px;
+  font-size:11px;line-height:1.6;color:#718096
 }
-.result-value {
-  font-size:30px;
-  font-weight:bold;
-  margin:12px 0;
-  overflow-wrap:anywhere;
+.section{
+  background:white;border-radius:16px;padding:16px;
+  margin-top:15px;box-shadow:0 4px 15px rgba(16,36,62,.04)
 }
-.rate {font-size:12px;color:#c5d3e2;line-height:1.6}
-.actions {display:flex;gap:9px;margin-top:15px}
-.action {
-  flex:1;
-  padding:12px 8px;
-  border:0;
-  border-radius:10px;
-  font-weight:bold;
-  cursor:pointer;
-  background:#e8faf7;
-  color:#087f75;
+.section-head{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:8px;margin-bottom:12px
 }
-.action.primary {background:var(--turquoise);color:#082e38}
-.action:disabled {opacity:.5;cursor:default}
-.status {
-  min-height:19px;
-  font-size:12px;
-  color:var(--muted);
-  margin:12px 2px 0;
-  line-height:1.5;
+.section h3{font-size:15px;margin:0}
+.small-btn{
+  border:0;background:#e8faf7;color:#087f75;
+  border-radius:8px;padding:7px 10px;font-size:11px;
+  font-weight:bold;cursor:pointer
 }
-.notice {
-  background:#f7fafc;
-  border:1px solid var(--border);
-  padding:13px;
-  border-radius:12px;
-  margin-top:18px;
-  font-size:11px;
-  line-height:1.6;
-  color:#718096;
+.favorite-list,.history-list{display:flex;flex-direction:column;gap:8px}
+.empty{font-size:12px;color:var(--muted);line-height:1.5;margin:5px 0}
+.favorite-item,.history-item{
+  width:100%;text-align:left;border:1px solid var(--border);
+  background:#fff;border-radius:10px;padding:11px;
+  color:var(--navy);cursor:pointer
 }
-footer {
-  text-align:center;
-  color:#8492a6;
-  font-size:11px;
-  line-height:1.8;
-  margin:20px 0;
+.favorite-item{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.favorite-name{font-size:13px;font-weight:bold}
+.favorite-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.remove-fav{
+  border:0;background:#fff0f0;color:#bd4545;
+  border-radius:8px;padding:7px 10px;cursor:pointer
 }
-@media(max-width:360px) {
-  .card {padding:18px 13px}
-  .result-value {font-size:25px}
+.history-item{display:block}
+.history-top{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:bold}
+.history-bottom{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+footer{text-align:center;color:#8492a6;font-size:11px;line-height:1.8;margin:19px 0}
+@media(max-width:360px){
+  .card{padding:17px 12px}
+  .result-value{font-size:25px}
 }
 </style>
 </head>
@@ -188,7 +138,7 @@ footer {
       <p id="tagline">Tu dinero, en otra moneda.</p>
     </div>
   </div>
-  <select id="language" aria-label="Language">
+  <select id="language" aria-label="Idioma">
     <option value="es">🇪🇸 ES</option>
     <option value="pl">🇵🇱 PL</option>
     <option value="en">🇬🇧 EN</option>
@@ -207,8 +157,8 @@ footer {
   <p class="subtitle" id="coin-count">30 monedas disponibles</p>
 
   <label id="amount-label" for="amount">CANTIDAD A CONVERTIR</label>
-  <input class="amount" id="amount" type="number"
-    value="100" min="0" step="any" inputmode="decimal">
+  <input class="amount" id="amount" type="number" value="100"
+    min="0" step="any" inputmode="decimal">
 
   <div class="currency-box">
     <label id="from-label" for="from">MONEDA DE ORIGEN</label>
@@ -218,8 +168,7 @@ footer {
   </div>
 
   <div class="swap-wrap">
-    <button class="swap" id="swap" type="button"
-      aria-label="Invertir monedas">⇅</button>
+    <button class="swap" id="swap" type="button" aria-label="Invertir monedas">⇅</button>
   </div>
 
   <div class="currency-box">
@@ -230,30 +179,40 @@ footer {
   </div>
 
   <div class="result">
-    <div class="result-label" id="result-label">
-      RECIBIRÍAS APROXIMADAMENTE
-    </div>
+    <div class="result-label" id="result-label">RECIBIRÍAS APROXIMADAMENTE</div>
     <div class="result-value" id="result">—</div>
     <div class="rate" id="rate">Consultando cotización...</div>
     <div class="actions">
-      <button class="action primary" id="refresh" type="button">
-        ↻ Actualizar
-      </button>
-      <button class="action" id="copy" type="button">
-        ⧉ Copiar
-      </button>
+      <button class="action primary" id="refresh" type="button">↻ Actualizar</button>
+      <button class="action" id="copy" type="button">⧉ Copiar</button>
+    </div>
+    <div class="actions">
+      <button class="action" id="favorite-button" type="button">☆ Añadir favorito</button>
     </div>
   </div>
 
   <p class="status" id="status" role="status" aria-live="polite"></p>
 
-  <div class="notice">
-    <span id="notice">
-      ℹ️ Las cotizaciones son valores de referencia. Los bancos y
-      servicios de cambio pueden aplicar comisiones y tipos diferentes.
-    </span>
+  <div class="notice" id="notice">
+    ℹ️ Las cotizaciones son valores de referencia. Los bancos y servicios
+    de cambio pueden aplicar comisiones y tipos diferentes.
   </div>
 </main>
+
+<section class="section">
+  <div class="section-head">
+    <h3 id="favorites-title">☆ Mis favoritos</h3>
+  </div>
+  <div class="favorite-list" id="favorites-list"></div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h3 id="history-title">◷ Historial de conversiones</h3>
+    <button class="small-btn" id="clear-history" type="button">Borrar</button>
+  </div>
+  <div class="history-list" id="history-list"></div>
+</section>
 
 <footer>
   <div>CambioFácil · <span id="footer-text">Información de divisas</span></div>
@@ -264,250 +223,282 @@ footer {
 <script>
 "use strict";
 
-// Las 30 monedas seleccionadas
 const currencies = [
-  ["USD","🇺🇸","Dólar estadounidense"],
-  ["EUR","🇪🇺","Euro"],
-  ["GBP","🇬🇧","Libra esterlina"],
-  ["CHF","🇨🇭","Franco suizo"],
-  ["JPY","🇯🇵","Yen japonés"],
-  ["CNY","🇨🇳","Yuan chino"],
-  ["CAD","🇨🇦","Dólar canadiense"],
-  ["AUD","🇦🇺","Dólar australiano"],
-  ["PLN","🇵🇱","Zloty polaco"],
-  ["COP","🇨🇴","Peso colombiano"],
-  ["MXN","🇲🇽","Peso mexicano"],
-  ["BRL","🇧🇷","Real brasileño"],
-  ["ARS","🇦🇷","Peso argentino"],
-  ["CLP","🇨🇱","Peso chileno"],
-  ["PEN","🇵🇪","Sol peruano"],
-  ["SEK","🇸🇪","Corona sueca"],
-  ["NOK","🇳🇴","Corona noruega"],
-  ["DKK","🇩🇰","Corona danesa"],
-  ["CZK","🇨🇿","Corona checa"],
-  ["UAH","🇺🇦","Grivna ucraniana"],
-  ["KRW","🇰🇷","Won surcoreano"],
-  ["INR","🇮🇳","Rupia india"],
-  ["THB","🇹🇭","Baht tailandés"],
-  ["SGD","🇸🇬","Dólar de Singapur"],
-  ["NZD","🇳🇿","Dólar neozelandés"],
-  ["TRY","🇹🇷","Lira turca"],
-  ["AED","🇦🇪","Dírham de Emiratos"],
-  ["ZAR","🇿🇦","Rand sudafricano"],
-  ["HKD","🇭🇰","Dólar de Hong Kong"],
-  ["IDR","🇮🇩","Rupia indonesia"]
+["USD","🇺🇸","Dólar estadounidense"],
+["EUR","🇪🇺","Euro"],
+["GBP","🇬🇧","Libra esterlina"],
+["CHF","🇨🇭","Franco suizo"],
+["JPY","🇯🇵","Yen japonés"],
+["CNY","🇨🇳","Yuan chino"],
+["CAD","🇨🇦","Dólar canadiense"],
+["AUD","🇦🇺","Dólar australiano"],
+["PLN","🇵🇱","Zloty polaco"],
+["COP","🇨🇴","Peso colombiano"],
+["MXN","🇲🇽","Peso mexicano"],
+["BRL","🇧🇷","Real brasileño"],
+["ARS","🇦🇷","Peso argentino"],
+["CLP","🇨🇱","Peso chileno"],
+["PEN","🇵🇪","Sol peruano"],
+["SEK","🇸🇪","Corona sueca"],
+["NOK","🇳🇴","Corona noruega"],
+["DKK","🇩🇰","Corona danesa"],
+["CZK","🇨🇿","Corona checa"],
+["UAH","🇺🇦","Grivna ucraniana"],
+["KRW","🇰🇷","Won surcoreano"],
+["INR","🇮🇳","Rupia india"],
+["THB","🇹🇭","Baht tailandés"],
+["SGD","🇸🇬","Dólar de Singapur"],
+["NZD","🇳🇿","Dólar neozelandés"],
+["TRY","🇹🇷","Lira turca"],
+["AED","🇦🇪","Dírham de Emiratos"],
+["ZAR","🇿🇦","Rand sudafricano"],
+["HKD","🇭🇰","Dólar de Hong Kong"],
+["IDR","🇮🇩","Rupia indonesia"]
 ];
 
 const translations = {
 es:{
-tag:"Tu dinero, en otra moneda.",eyebrow:"CONVERSOR",
-heading:"Conversor de divisas",count:"30 monedas disponibles",
-amount:"CANTIDAD A CONVERTIR",from:"MONEDA DE ORIGEN",
-to:"MONEDA DE DESTINO",result:"RECIBIRÍAS APROXIMADAMENTE",
-refresh:"↻ Actualizar",copy:"⧉ Copiar",
-search:"Buscar moneda...",loading:"Consultando cotización...",
+tag:"Tu dinero, en otra moneda.",eyebrow:"CONVERSOR",heading:"Conversor de divisas",
+count:"30 monedas disponibles",amount:"CANTIDAD A CONVERTIR",
+from:"MONEDA DE ORIGEN",to:"MONEDA DE DESTINO",
+result:"RECIBIRÍAS APROXIMADAMENTE",refresh:"↻ Actualizar",copy:"⧉ Copiar",
+addFav:"☆ Añadir favorito",removeFav:"★ En favoritos",
+favorites:"☆ Mis favoritos",history:"◷ Historial de conversiones",
+clear:"Borrar",search:"Buscar moneda...",loading:"Consultando cotización...",
 error:"No se pudo obtener la cotización. Comprueba tu conexión.",
 missing:"No hay cotización disponible para esta pareja de monedas.",
 updated:"Cotización actualizada.",copied:"Resultado copiado.",
-copyError:"No se pudo copiar el resultado.",
-notice:"ℹ️ Las cotizaciones son valores de referencia. Los bancos y servicios de cambio pueden aplicar comisiones y tipos diferentes.",
-footer:"Información de divisas",date:"Cotización del",
-one:"1",offline:"Mostrando la última cotización guardada."
+copyError:"No se pudo copiar el resultado.",saved:"Pareja añadida a favoritos.",
+already:"Esta pareja ya está en favoritos.",removed:"Favorito eliminado.",
+limitFav:"Puedes guardar hasta 8 favoritos.",emptyFav:"Todavía no tienes favoritos. Añade una pareja de monedas con ☆.",
+emptyHistory:"Todavía no hay conversiones guardadas.",
+cleared:"Historial borrado.",notice:"ℹ️ Las cotizaciones son valores de referencia. Los bancos y servicios de cambio pueden aplicar comisiones y tipos diferentes.",
+footer:"Información de divisas",date:"Cotización del",one:"1",
+offline:"Mostrando la última cotización guardada.",historyDate:"Consulta"
 },
 pl:{
-tag:"Twoje pieniądze w innej walucie.",eyebrow:"KONWERTER",
-heading:"Przelicznik walut",count:"30 dostępnych walut",
-amount:"KWOTA DO PRZELICZENIA",from:"WALUTA ŹRÓDŁOWA",
-to:"WALUTA DOCELOWA",result:"OTRZYMASZ OKOŁO",
-refresh:"↻ Odśwież",copy:"⧉ Kopiuj",
+tag:"Twoje pieniądze w innej walucie.",eyebrow:"KONWERTER",heading:"Przelicznik walut",
+count:"30 dostępnych walut",amount:"KWOTA DO PRZELICZENIA",
+from:"WALUTA ŹRÓDŁOWA",to:"WALUTA DOCELOWA",
+result:"OTRZYMASZ OKOŁO",refresh:"↻ Odśwież",copy:"⧉ Kopiuj",
+addFav:"☆ Dodaj ulubione",removeFav:"★ W ulubionych",
+favorites:"☆ Ulubione",history:"◷ Historia przeliczeń",clear:"Wyczyść",
 search:"Szukaj waluty...",loading:"Pobieranie kursu...",
 error:"Nie udało się pobrać kursu. Sprawdź połączenie.",
-missing:"Brak kursu dla tej pary walut.",
-updated:"Kurs zaktualizowany.",copied:"Wynik skopiowany.",
-copyError:"Nie udało się skopiować wyniku.",
+missing:"Brak kursu dla tej pary walut.",updated:"Kurs zaktualizowany.",
+copied:"Wynik skopiowany.",copyError:"Nie udało się skopiować wyniku.",
+saved:"Dodano do ulubionych.",already:"Ta para jest już w ulubionych.",
+removed:"Usunięto z ulubionych.",limitFav:"Możesz zapisać maksymalnie 8 par.",
+emptyFav:"Nie masz jeszcze ulubionych. Dodaj parę walut przyciskiem ☆.",
+emptyHistory:"Brak zapisanych przeliczeń.",cleared:"Historia wyczyszczona.",
 notice:"ℹ️ Kursy mają charakter referencyjny. Banki i kantory mogą stosować prowizje i inne kursy.",
-footer:"Informacje walutowe",date:"Kurs z dnia",
-one:"1",offline:"Wyświetlany jest ostatni zapisany kurs."
+footer:"Informacje walutowe",date:"Kurs z dnia",one:"1",
+offline:"Wyświetlany jest ostatni zapisany kurs.",historyDate:"Zapytanie"
 },
 en:{
-tag:"Your money, in another currency.",eyebrow:"CONVERTER",
-heading:"Currency converter",count:"30 available currencies",
-amount:"AMOUNT TO CONVERT",from:"FROM CURRENCY",
-to:"TO CURRENCY",result:"YOU WOULD RECEIVE APPROXIMATELY",
-refresh:"↻ Refresh",copy:"⧉ Copy",
+tag:"Your money, in another currency.",eyebrow:"CONVERTER",heading:"Currency converter",
+count:"30 available currencies",amount:"AMOUNT TO CONVERT",
+from:"FROM CURRENCY",to:"TO CURRENCY",
+result:"YOU WOULD RECEIVE APPROXIMATELY",refresh:"↻ Refresh",copy:"⧉ Copy",
+addFav:"☆ Add favorite",removeFav:"★ Favorited",
+favorites:"☆ My favorites",history:"◷ Conversion history",clear:"Clear",
 search:"Search currency...",loading:"Loading exchange rate...",
 error:"Could not retrieve the rate. Check your connection.",
-missing:"No rate available for this currency pair.",
-updated:"Exchange rate updated.",copied:"Result copied.",
-copyError:"Could not copy the result.",
+missing:"No rate available for this currency pair.",updated:"Exchange rate updated.",
+copied:"Result copied.",copyError:"Could not copy the result.",
+saved:"Pair added to favorites.",already:"This pair is already a favorite.",
+removed:"Favorite removed.",limitFav:"You can save up to 8 favorites.",
+emptyFav:"No favorites yet. Add a currency pair using ☆.",
+emptyHistory:"No conversions saved yet.",cleared:"History cleared.",
 notice:"ℹ️ Rates are for reference only. Banks and exchange services may apply fees and different rates.",
-footer:"Currency information",date:"Rate dated",
-one:"1",offline:"Showing the last saved rate."
+footer:"Currency information",date:"Rate dated",one:"1",
+offline:"Showing the last saved rate.",historyDate:"Checked"
 },
 uk:{
-tag:"Ваші гроші в іншій валюті.",eyebrow:"КОНВЕРТЕР",
-heading:"Конвертер валют",count:"30 доступних валют",
-amount:"СУМА ДЛЯ ОБМІНУ",from:"ВИХІДНА ВАЛЮТА",
-to:"ВАЛЮТА ОТРИМАННЯ",result:"ВИ ОТРИМАЄТЕ ПРИБЛИЗНО",
-refresh:"↻ Оновити",copy:"⧉ Копіювати",
+tag:"Ваші гроші в іншій валюті.",eyebrow:"КОНВЕРТЕР",heading:"Конвертер валют",
+count:"30 доступних валют",amount:"СУМА ДЛЯ ОБМІНУ",
+from:"ВИХІДНА ВАЛЮТА",to:"ВАЛЮТА ОТРИМАННЯ",
+result:"ВИ ОТРИМАЄТЕ ПРИБЛИЗНО",refresh:"↻ Оновити",copy:"⧉ Копіювати",
+addFav:"☆ Додати в обране",removeFav:"★ В обраному",
+favorites:"☆ Обране",history:"◷ Історія конвертацій",clear:"Очистити",
 search:"Пошук валюти...",loading:"Завантаження курсу...",
 error:"Не вдалося отримати курс. Перевірте з'єднання.",
-missing:"Курс для цієї пари валют недоступний.",
-updated:"Курс оновлено.",copied:"Результат скопійовано.",
-copyError:"Не вдалося скопіювати результат.",
+missing:"Курс для цієї пари валют недоступний.",updated:"Курс оновлено.",
+copied:"Результат скопійовано.",copyError:"Не вдалося скопіювати результат.",
+saved:"Пару додано в обране.",already:"Ця пара вже в обраному.",
+removed:"Видалено з обраного.",limitFav:"Можна зберегти до 8 пар.",
+emptyFav:"Обраного ще немає. Додайте пару валют кнопкою ☆.",
+emptyHistory:"Збережених конвертацій ще немає.",cleared:"Історію очищено.",
 notice:"ℹ️ Курси є довідковими. Банки та обмінні пункти можуть застосовувати комісії та інші курси.",
-footer:"Інформація про валюти",date:"Курс від",
-one:"1",offline:"Показано останній збережений курс."
+footer:"Інформація про валюти",date:"Курс від",one:"1",
+offline:"Показано останній збережений курс.",historyDate:"Запит"
 },
 ru:{
-tag:"Ваши деньги в другой валюте.",eyebrow:"КОНВЕРТЕР",
-heading:"Конвертер валют",count:"30 доступных валют",
-amount:"СУММА ДЛЯ ОБМЕНА",from:"ИСХОДНАЯ ВАЛЮТА",
-to:"ВАЛЮТА ПОЛУЧЕНИЯ",result:"ВЫ ПОЛУЧИТЕ ПРИМЕРНО",
-refresh:"↻ Обновить",copy:"⧉ Копировать",
+tag:"Ваши деньги в другой валюте.",eyebrow:"КОНВЕРТЕР",heading:"Конвертер валют",
+count:"30 доступных валют",amount:"СУММА ДЛЯ ОБМЕНА",
+from:"ИСХОДНАЯ ВАЛЮТА",to:"ВАЛЮТА ПОЛУЧЕНИЯ",
+result:"ВЫ ПОЛУЧИТЕ ПРИМЕРНО",refresh:"↻ Обновить",copy:"⧉ Копировать",
+addFav:"☆ В избранное",removeFav:"★ В избранном",
+favorites:"☆ Избранное",history:"◷ История конвертаций",clear:"Очистить",
 search:"Поиск валюты...",loading:"Загрузка курса...",
 error:"Не удалось получить курс. Проверьте соединение.",
-missing:"Курс для этой пары валют недоступен.",
-updated:"Курс обновлён.",copied:"Результат скопирован.",
-copyError:"Не удалось скопировать результат.",
+missing:"Курс для этой пары валют недоступен.",updated:"Курс обновлён.",
+copied:"Результат скопирован.",copyError:"Не удалось скопировать результат.",
+saved:"Пара добавлена в избранное.",already:"Эта пара уже в избранном.",
+removed:"Удалено из избранного.",limitFav:"Можно сохранить до 8 пар.",
+emptyFav:"Избранного пока нет. Добавьте пару валют кнопкой ☆.",
+emptyHistory:"Сохранённых конвертаций пока нет.",cleared:"История очищена.",
 notice:"ℹ️ Курсы являются справочными. Банки и обменные пункты могут применять комиссии и другие курсы.",
-footer:"Информация о валютах",date:"Курс от",
-one:"1",offline:"Показан последний сохранённый курс."
+footer:"Информация о валютах",date:"Курс от",one:"1",
+offline:"Показан последний сохранённый курс.",historyDate:"Запрос"
 },
 fr:{
-tag:"Votre argent dans une autre devise.",eyebrow:"CONVERTISSEUR",
-heading:"Convertisseur de devises",count:"30 devises disponibles",
-amount:"MONTANT À CONVERTIR",from:"DEVISE DE DÉPART",
-to:"DEVISE D'ARRIVÉE",result:"VOUS RECEVRIEZ ENVIRON",
-refresh:"↻ Actualiser",copy:"⧉ Copier",
+tag:"Votre argent dans une autre devise.",eyebrow:"CONVERTISSEUR",heading:"Convertisseur de devises",
+count:"30 devises disponibles",amount:"MONTANT À CONVERTIR",
+from:"DEVISE DE DÉPART",to:"DEVISE D'ARRIVÉE",
+result:"VOUS RECEVRIEZ ENVIRON",refresh:"↻ Actualiser",copy:"⧉ Copier",
+addFav:"☆ Ajouter aux favoris",removeFav:"★ Dans les favoris",
+favorites:"☆ Mes favoris",history:"◷ Historique des conversions",clear:"Effacer",
 search:"Rechercher une devise...",loading:"Chargement du taux...",
 error:"Impossible d'obtenir le taux. Vérifiez votre connexion.",
-missing:"Aucun taux disponible pour cette paire de devises.",
-updated:"Taux actualisé.",copied:"Résultat copié.",
-copyError:"Impossible de copier le résultat.",
+missing:"Aucun taux disponible pour cette paire de devises.",updated:"Taux actualisé.",
+copied:"Résultat copié.",copyError:"Impossible de copier le résultat.",
+saved:"Paire ajoutée aux favoris.",already:"Cette paire est déjà dans les favoris.",
+removed:"Favori supprimé.",limitFav:"Vous pouvez enregistrer jusqu'à 8 paires.",
+emptyFav:"Aucun favori. Ajoutez une paire avec ☆.",
+emptyHistory:"Aucune conversion enregistrée.",cleared:"Historique effacé.",
 notice:"ℹ️ Les taux sont indicatifs. Les banques et bureaux de change peuvent appliquer des frais et des taux différents.",
-footer:"Informations sur les devises",date:"Taux du",
-one:"1",offline:"Affichage du dernier taux enregistré."
+footer:"Informations sur les devises",date:"Taux du",one:"1",
+offline:"Affichage du dernier taux enregistré.",historyDate:"Consultation"
 },
 de:{
-tag:"Dein Geld in einer anderen Währung.",eyebrow:"WÄHRUNGSRECHNER",
-heading:"Währungsrechner",count:"30 verfügbare Währungen",
-amount:"UMZUWANDELNDER BETRAG",from:"AUSGANGSWÄHRUNG",
-to:"ZIELWÄHRUNG",result:"DU ERHÄLST UNGEFÄHR",
-refresh:"↻ Aktualisieren",copy:"⧉ Kopieren",
+tag:"Dein Geld in einer anderen Währung.",eyebrow:"WÄHRUNGSRECHNER",heading:"Währungsrechner",
+count:"30 verfügbare Währungen",amount:"UMZUWANDELNDER BETRAG",
+from:"AUSGANGSWÄHRUNG",to:"ZIELWÄHRUNG",
+result:"DU ERHÄLTST UNGEFÄHR",refresh:"↻ Aktualisieren",copy:"⧉ Kopieren",
+addFav:"☆ Favorit hinzufügen",removeFav:"★ Favorit gespeichert",
+favorites:"☆ Meine Favoriten",history:"◷ Umrechnungsverlauf",clear:"Löschen",
 search:"Währung suchen...",loading:"Wechselkurs wird geladen...",
 error:"Kurs konnte nicht geladen werden. Verbindung prüfen.",
-missing:"Für dieses Währungspaar ist kein Kurs verfügbar.",
-updated:"Wechselkurs aktualisiert.",copied:"Ergebnis kopiert.",
-copyError:"Ergebnis konnte nicht kopiert werden.",
+missing:"Für dieses Währungspaar ist kein Kurs verfügbar.",updated:"Wechselkurs aktualisiert.",
+copied:"Ergebnis kopiert.",copyError:"Ergebnis konnte nicht kopiert werden.",
+saved:"Währungspaar zu Favoriten hinzugefügt.",already:"Dieses Paar ist bereits gespeichert.",
+removed:"Favorit entfernt.",limitFav:"Du kannst bis zu 8 Paare speichern.",
+emptyFav:"Noch keine Favoriten. Füge ein Währungspaar mit ☆ hinzu.",
+emptyHistory:"Noch keine Umrechnungen gespeichert.",cleared:"Verlauf gelöscht.",
 notice:"ℹ️ Die Kurse dienen nur zur Orientierung. Banken und Wechselstuben können Gebühren und andere Kurse berechnen.",
-footer:"Währungsinformationen",date:"Kurs vom",
-one:"1",offline:"Der zuletzt gespeicherte Kurs wird angezeigt."
+footer:"Währungsinformationen",date:"Kurs vom",one:"1",
+offline:"Der zuletzt gespeicherte Kurs wird angezeigt.",historyDate:"Abfrage"
 },
 it:{
-tag:"Il tuo denaro in un'altra valuta.",eyebrow:"CONVERTITORE",
-heading:"Convertitore di valuta",count:"30 valute disponibili",
-amount:"IMPORTO DA CONVERTIRE",from:"VALUTA DI PARTENZA",
-to:"VALUTA DI ARRIVO",result:"RICEVERAI CIRCA",
-refresh:"↻ Aggiorna",copy:"⧉ Copia",
+tag:"Il tuo denaro in un'altra valuta.",eyebrow:"CONVERTITORE",heading:"Convertitore di valuta",
+count:"30 valute disponibili",amount:"IMPORTO DA CONVERTIRE",
+from:"VALUTA DI PARTENZA",to:"VALUTA DI ARRIVO",
+result:"RICEVERAI CIRCA",refresh:"↻ Aggiorna",copy:"⧉ Copia",
+addFav:"☆ Aggiungi ai preferiti",removeFav:"★ Nei preferiti",
+favorites:"☆ I miei preferiti",history:"◷ Cronologia conversioni",clear:"Cancella",
 search:"Cerca valuta...",loading:"Caricamento del tasso...",
 error:"Impossibile ottenere il tasso. Controlla la connessione.",
-missing:"Nessun tasso disponibile per questa coppia di valute.",
-updated:"Tasso aggiornato.",copied:"Risultato copiato.",
-copyError:"Impossibile copiare il risultato.",
+missing:"Nessun tasso disponibile per questa coppia di valute.",updated:"Tasso aggiornato.",
+copied:"Risultato copiato.",copyError:"Impossibile copiare il risultato.",
+saved:"Coppia aggiunta ai preferiti.",already:"Questa coppia è già nei preferiti.",
+removed:"Preferito rimosso.",limitFav:"Puoi salvare fino a 8 coppie.",
+emptyFav:"Nessun preferito. Aggiungi una coppia con ☆.",
+emptyHistory:"Nessuna conversione salvata.",cleared:"Cronologia cancellata.",
 notice:"ℹ️ I tassi sono indicativi. Banche e servizi di cambio possono applicare commissioni e tassi differenti.",
-footer:"Informazioni sulle valute",date:"Tasso del",
-one:"1",offline:"Visualizzazione dell'ultimo tasso salvato."
+footer:"Informazioni sulle valute",date:"Tasso del",one:"1",
+offline:"Visualizzazione dell'ultimo tasso salvato.",historyDate:"Consultazione"
 },
 pt:{
-tag:"Seu dinheiro em outra moeda.",eyebrow:"CONVERSOR",
-heading:"Conversor de moedas",count:"30 moedas disponíveis",
-amount:"VALOR A CONVERTER",from:"MOEDA DE ORIGEM",
-to:"MOEDA DE DESTINO",result:"VOCÊ RECEBERIA APROXIMADAMENTE",
-refresh:"↻ Atualizar",copy:"⧉ Copiar",
+tag:"Seu dinheiro em outra moeda.",eyebrow:"CONVERSOR",heading:"Conversor de moedas",
+count:"30 moedas disponíveis",amount:"VALOR A CONVERTER",
+from:"MOEDA DE ORIGEM",to:"MOEDA DE DESTINO",
+result:"VOCÊ RECEBERIA APROXIMADAMENTE",refresh:"↻ Atualizar",copy:"⧉ Copiar",
+addFav:"☆ Adicionar aos favoritos",removeFav:"★ Nos favoritos",
+favorites:"☆ Meus favoritos",history:"◷ Histórico de conversões",clear:"Apagar",
 search:"Pesquisar moeda...",loading:"Consultando cotação...",
 error:"Não foi possível obter a cotação. Verifique sua conexão.",
-missing:"Não há cotação disponível para este par de moedas.",
-updated:"Cotação atualizada.",copied:"Resultado copiado.",
-copyError:"Não foi possível copiar o resultado.",
+missing:"Não há cotação disponível para este par de moedas.",updated:"Cotação atualizada.",
+copied:"Resultado copiado.",copyError:"Não foi possível copiar o resultado.",
+saved:"Par adicionado aos favoritos.",already:"Este par já está nos favoritos.",
+removed:"Favorito removido.",limitFav:"Você pode guardar até 8 pares.",
+emptyFav:"Ainda não há favoritos. Adicione um par usando ☆.",
+emptyHistory:"Ainda não há conversões salvas.",cleared:"Histórico apagado.",
 notice:"ℹ️ As cotações são valores de referência. Bancos e serviços de câmbio podem aplicar taxas e cotações diferentes.",
-footer:"Informações sobre moedas",date:"Cotação de",
-one:"1",offline:"Exibindo a última cotação salva."
+footer:"Informações sobre moedas",date:"Cotação de",one:"1",
+offline:"Exibindo a última cotação salva.",historyDate:"Consulta"
 }
 };
 
-const $ = id => document.getElementById(id);
-let language = "es";
-let currentRate = null;
-let currentDate = null;
-let loading = false;
+const $=id=>document.getElementById(id);
+let language="es";
+let currentRate=null;
+let currentDate=null;
+let loading=false;
 
-function getLocale() {
-  const locales = {
+const STORAGE={
+  favorites:"cf_favorites_v3",
+  history:"cf_history_v3"
+};
+
+function readStorage(key,fallback){
+  try{
+    const value=JSON.parse(localStorage.getItem(key));
+    return Array.isArray(value)?value:fallback;
+  }catch{return fallback}
+}
+function writeStorage(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value));}
+  catch{ $("status").textContent="No se pudo guardar en este dispositivo.";}
+}
+function getFavorites(){return readStorage(STORAGE.favorites,[]);}
+function getHistory(){return readStorage(STORAGE.history,[]);}
+
+function getLocale(){
+  return {
     es:"es-ES",pl:"pl-PL",en:"en-GB",uk:"uk-UA",
     ru:"ru-RU",fr:"fr-FR",de:"de-DE",it:"it-IT",pt:"pt-PT"
-  };
-  return locales[language] || "es-ES";
+  }[language]||"es-ES";
 }
-
-function currencyName(code) {
-  try {
-    const names = new Intl.DisplayNames([getLocale()],{type:"currency"});
-    return names.of(code) || code;
-  } catch {
-    return currencies.find(c=>c[0]===code)?.[2] || code;
-  }
+function currencyName(code){
+  try{return new Intl.DisplayNames([getLocale()],{type:"currency"}).of(code)||code;}
+  catch{return currencies.find(c=>c[0]===code)?.[2]||code;}
 }
-
-function currencyLabel(currency) {
-  return `${currency[1]} ${currency[0]} · ${currencyName(currency[0])}`;
+function currencyLabel(c){
+  return `${c[1]} ${c[0]} · ${currencyName(c[0])}`;
 }
-
-function buildSelects() {
-  const from = $("from");
-  const to = $("to");
-  const oldFrom = from.value || "PLN";
-  const oldTo = to.value || "COP";
-
-  [from,to].forEach(select=>{
-    select.innerHTML="";
-    currencies.forEach(currency=>{
+function buildSelects(){
+  const oldFrom=$("from").value||"PLN";
+  const oldTo=$("to").value||"COP";
+  ["from","to"].forEach(id=>{
+    const select=$(id);select.innerHTML="";
+    currencies.forEach(c=>{
       const option=document.createElement("option");
-      option.value=currency[0];
-      option.textContent=currencyLabel(currency);
+      option.value=c[0];option.textContent=currencyLabel(c);
       select.appendChild(option);
     });
   });
-
-  from.value=currencies.some(c=>c[0]===oldFrom)?oldFrom:"PLN";
-  to.value=currencies.some(c=>c[0]===oldTo)?oldTo:"COP";
+  $("from").value=currencies.some(c=>c[0]===oldFrom)?oldFrom:"PLN";
+  $("to").value=currencies.some(c=>c[0]===oldTo)?oldTo:"COP";
 }
-
-function filterCurrencies(searchId,selectId) {
-  const search=$(searchId);
-  const select=$(selectId);
+function filterCurrencies(searchId,selectId){
+  const search=$(searchId),select=$(selectId);
   const selected=select.value;
   const term=search.value.trim().toLocaleLowerCase(getLocale());
-
   select.innerHTML="";
-  const matches=currencies.filter(currency=>{
-    const text=(currency[0]+" "+currencyName(currency[0])+" "+currency[2])
-      .toLocaleLowerCase(getLocale());
+  const matches=currencies.filter(c=>{
+    const text=(c[0]+" "+currencyName(c[0])+" "+c[2]).toLocaleLowerCase(getLocale());
     return text.includes(term);
   });
-
-  matches.forEach(currency=>{
+  matches.forEach(c=>{
     const option=document.createElement("option");
-    option.value=currency[0];
-    option.textContent=currencyLabel(currency);
+    option.value=c[0];option.textContent=currencyLabel(c);
     select.appendChild(option);
   });
-
-  if(matches.some(c=>c[0]===selected)) select.value=selected;
-  else if(matches.length) select.value=matches[0][0];
+  if(matches.some(c=>c[0]===selected))select.value=selected;
+  else if(matches.length)select.value=matches[0][0];
 }
-
-function setLanguage(code) {
+function setLanguage(code){
   language=translations[code]?code:"es";
   const t=translations[language];
   document.documentElement.lang=language;
@@ -521,206 +512,268 @@ function setLanguage(code) {
   $("result-label").textContent=t.result;
   $("refresh").textContent=t.refresh;
   $("copy").textContent=t.copy;
-  $("search-from").placeholder=t.search;
-  $("search-to").placeholder=t.search;
   $("notice").textContent=t.notice;
   $("footer-text").textContent=t.footer;
+  $("search-from").placeholder=t.search;
+  $("search-to").placeholder=t.search;
+  $("favorites-title").textContent=t.favorites;
+  $("history-title").textContent=t.history;
+  $("clear-history").textContent=t.clear;
   buildSelects();
   filterCurrencies("search-from","from");
   filterCurrencies("search-to","to");
   renderResult();
+  renderFavorites();
+  renderHistory();
+  updateFavoriteButton();
 }
-
-function numberFormat(value,maximum=2) {
-  return new Intl.NumberFormat(getLocale(),{
-    maximumFractionDigits:maximum
-  }).format(value);
+function numberFormat(value,max=2){
+  return new Intl.NumberFormat(getLocale(),{maximumFractionDigits:max}).format(value);
 }
-
-function currencyFormat(value,code) {
-  try {
+function currencyFormat(value,code){
+  try{
     return new Intl.NumberFormat(getLocale(),{
-      style:"currency",
-      currency:code,
-      maximumFractionDigits:2
+      style:"currency",currency:code,maximumFractionDigits:2
     }).format(value);
-  } catch {
-    return `${numberFormat(value)} ${code}`;
+  }catch{return `${numberFormat(value)} ${code}`;}
+}
+function pairKey(base,quote){return base+"_"+quote;}
+function isFavorite(base,quote){
+  return getFavorites().some(f=>f.base===base&&f.quote===quote);
+}
+function updateFavoriteButton(){
+  const t=translations[language];
+  const base=$("from").value,quote=$("to").value;
+  $("favorite-button").textContent=isFavorite(base,quote)?t.removeFav:t.addFav;
+}
+function addFavorite(){
+  const base=$("from").value,quote=$("to").value;
+  const t=translations[language];
+  const favorites=getFavorites();
+  if(isFavorite(base,quote)){
+    $("status").textContent=t.already;return;
   }
-}
-
-function savedKey(base,quote) {
-  return `cf_rate_${base}_${quote}`;
-}
-
-function saveRate(base,quote,data) {
-  try {
-    localStorage.setItem(savedKey(base,quote),JSON.stringify({
-      rate:data.rate,date:data.date
-    }));
-  } catch {}
-}
-
-function loadSavedRate(base,quote) {
-  try {
-    const value=localStorage.getItem(savedKey(base,quote));
-    return value?JSON.parse(value):null;
-  } catch {
-    return null;
+  if(favorites.length>=8){
+    $("status").textContent=t.limitFav;return;
   }
+  favorites.unshift({base,quote});
+  writeStorage(STORAGE.favorites,favorites);
+  renderFavorites();updateFavoriteButton();
+  $("status").textContent=t.saved;
 }
-
-async function requestRate(base,quote) {
-  if(base===quote) {
-    return {rate:1,date:new Date().toISOString().slice(0,10)};
+function removeFavorite(base,quote){
+  const favorites=getFavorites().filter(f=>!(f.base===base&&f.quote===quote));
+  writeStorage(STORAGE.favorites,favorites);
+  renderFavorites();updateFavoriteButton();
+  $("status").textContent=translations[language].removed;
+}
+function renderFavorites(){
+  const container=$("favorites-list");
+  container.innerHTML="";
+  const favorites=getFavorites();
+  if(!favorites.length){
+    const p=document.createElement("p");p.className="empty";
+    p.textContent=translations[language].emptyFav;container.appendChild(p);return;
   }
-
-  const url=`https://api.frankfurter.dev/v2/rate/${base}/${quote}`;
-  const response=await fetch(url,{cache:"no-store"});
-  if(!response.ok) throw new Error("Rate unavailable");
+  favorites.forEach(f=>{
+    const from=currencies.find(c=>c[0]===f.base);
+    const to=currencies.find(c=>c[0]===f.quote);
+    if(!from||!to)return;
+    const row=document.createElement("div");row.className="favorite-item";
+    const load=document.createElement("button");
+    load.type="button";load.className="favorite-item";
+    load.style.flex="1";load.style.border="0";load.style.padding="0";
+    const info=document.createElement("div");
+    const name=document.createElement("div");name.className="favorite-name";
+    name.textContent=`${from[1]} ${f.base} → ${to[1]} ${f.quote}`;
+    const sub=document.createElement("div");sub.className="favorite-sub";
+    sub.textContent=`${currencyName(f.base)} → ${currencyName(f.quote)}`;
+    info.append(name,sub);load.appendChild(info);
+    load.addEventListener("click",()=>selectPair(f.base,f.quote));
+    const remove=document.createElement("button");
+    remove.type="button";remove.className="remove-fav";
+    remove.textContent="×";remove.setAttribute("aria-label","Eliminar favorito");
+    remove.addEventListener("click",()=>removeFavorite(f.base,f.quote));
+    row.append(load,remove);container.appendChild(row);
+  });
+}
+function saveHistory(base,quote,amount,rate,date,result){
+  if(!Number.isFinite(amount)||amount<0)return;
+  const entry={
+    base,quote,amount,rate,date,
+    result:amount*rate,
+    checkedAt:new Date().toISOString()
+  };
+  let history=getHistory();
+  const last=history[0];
+  if(last&&last.base===base&&last.quote===quote&&
+    last.amount===amount&&last.rate===rate)return;
+  history.unshift(entry);
+  history=history.slice(0,10);
+  writeStorage(STORAGE.history,history);
+  renderHistory();
+}
+function renderHistory(){
+  const container=$("history-list");
+  container.innerHTML="";
+  const history=getHistory();
+  if(!history.length){
+    const p=document.createElement("p");p.className="empty";
+    p.textContent=translations[language].emptyHistory;
+    container.appendChild(p);return;
+  }
+  history.forEach(item=>{
+    const button=document.createElement("button");
+    button.type="button";button.className="history-item";
+    const top=document.createElement("div");top.className="history-top";
+    const pair=document.createElement("span");
+    pair.textContent=`${item.base} → ${item.quote}`;
+    const result=document.createElement("span");
+    result.textContent=currencyFormat(item.result,item.quote);
+    top.append(pair,result);
+    const bottom=document.createElement("div");bottom.className="history-bottom";
+    bottom.textContent=
+      `${numberFormat(item.amount,4)} ${item.base} · ${translations[language].date} ${item.date}`;
+    button.append(top,bottom);
+    button.addEventListener("click",()=>selectPair(item.base,item.quote,item.amount));
+    container.appendChild(button);
+  });
+}
+function selectPair(base,quote,amount){
+  $("from").value=base;$("to").value=quote;
+  $("search-from").value="";$("search-to").value="";
+  if(amount!==undefined)$("amount").value=amount;
+  currentRate=null;updateFavoriteButton();updateRates();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function savedRateKey(base,quote){return `cf_rate_${base}_${quote}`;}
+function saveRate(base,quote,data){
+  try{
+    localStorage.setItem(savedRateKey(base,quote),JSON.stringify(data));
+  }catch{}
+}
+function loadSavedRate(base,quote){
+  try{
+    const data=JSON.parse(localStorage.getItem(savedRateKey(base,quote)));
+    return data&&Number.isFinite(data.rate)?data:null;
+  }catch{return null;}
+}
+async function requestRate(base,quote){
+  if(base===quote)return {rate:1,date:new Date().toISOString().slice(0,10)};
+  const response=await fetch(
+    `https://api.frankfurter.dev/v2/rate/${base}/${quote}`,
+    {cache:"no-store"}
+  );
+  if(!response.ok)throw new Error("Rate unavailable");
   const data=await response.json();
-
-  if(typeof data.rate!=="number" || !Number.isFinite(data.rate)) {
+  if(typeof data.rate!=="number"||!Number.isFinite(data.rate)){
     throw new Error("Invalid rate");
   }
   return {rate:data.rate,date:data.date};
 }
-
-async function getRate(base,quote) {
-  try {
-    const direct=await requestRate(base,quote);
-    saveRate(base,quote,direct);
-    return {...direct,offline:false};
-  } catch {}
-
-  // Si no existe la cotización directa, intenta la inversa.
-  try {
+async function getRate(base,quote){
+  try{
+    const data=await requestRate(base,quote);
+    saveRate(base,quote,data);return {...data,offline:false};
+  }catch{}
+  try{
     const reverse=await requestRate(quote,base);
-    const inverse={rate:1/reverse.rate,date:reverse.date};
-    saveRate(base,quote,inverse);
-    return {...inverse,offline:false};
-  } catch {}
-
+    const data={rate:1/reverse.rate,date:reverse.date};
+    saveRate(base,quote,data);return {...data,offline:false};
+  }catch{}
   const saved=loadSavedRate(base,quote);
-  if(saved && Number.isFinite(saved.rate)) {
-    return {...saved,offline:true};
-  }
-
+  if(saved)return {...saved,offline:true};
   throw new Error("No rate available");
 }
-
-function renderResult() {
-  if(!currentRate) return;
-
-  const base=$("from").value;
-  const quote=$("to").value;
+function renderResult(){
+  if(currentRate===null)return;
+  const base=$("from").value,quote=$("to").value;
   const amount=Number($("amount").value);
   const t=translations[language];
-
-  if(!Number.isFinite(amount) || amount<0) {
-    $("result").textContent="—";
-    $("rate").textContent="";
-    return;
+  if(!Number.isFinite(amount)||amount<0){
+    $("result").textContent="—";$("rate").textContent="";return;
   }
-
   const converted=amount*currentRate;
   $("result").textContent=currencyFormat(converted,quote);
-
   $("rate").textContent=
-    `${t.one} ${base} = ${numberFormat(currentRate,6)} ${quote} · `+
-    `${t.date} ${currentDate || "—"}`;
+    `${t.one} ${base} = ${numberFormat(currentRate,6)} ${quote} · ${t.date} ${currentDate||"—"}`;
 }
-
-async function updateRates() {
-  if(loading) return;
-
-  const base=$("from").value;
-  const quote=$("to").value;
-  loading=true;
-  $("refresh").disabled=true;
+async function updateRates(){
+  if(loading)return;
+  const base=$("from").value,quote=$("to").value;
+  loading=true;$("refresh").disabled=true;
   $("status").textContent=translations[language].loading;
-
-  try {
+  try{
     const data=await getRate(base,quote);
-    currentRate=data.rate;
-    currentDate=data.date;
+    currentRate=data.rate;currentDate=data.date;
     renderResult();
-
-    $("status").textContent=data.offline
-      ? translations[language].offline
-      : translations[language].updated;
-  } catch {
-    currentRate=null;
-    currentDate=null;
+    const amount=Number($("amount").value);
+    saveHistory(base,quote,amount,currentRate,currentDate);
+    $("status").textContent=data.offline?
+      translations[language].offline:translations[language].updated;
+  }catch{
+    currentRate=null;currentDate=null;
     $("result").textContent="—";
     $("rate").textContent=translations[language].missing;
     $("status").textContent=translations[language].error;
-  } finally {
-    loading=false;
-    $("refresh").disabled=false;
+  }finally{
+    loading=false;$("refresh").disabled=false;
+    updateFavoriteButton();
   }
 }
 
-$("language").addEventListener("change",event=>{
-  setLanguage(event.target.value);
-  updateRates();
+$("language").addEventListener("change",e=>{
+  setLanguage(e.target.value);updateRates();
 });
-
 $("from").addEventListener("change",()=>{
-  currentRate=null;
-  updateRates();
+  currentRate=null;updateFavoriteButton();updateRates();
 });
-
 $("to").addEventListener("change",()=>{
-  currentRate=null;
-  updateRates();
+  currentRate=null;updateFavoriteButton();updateRates();
 });
-
-$("amount").addEventListener("input",renderResult);
-
+$("amount").addEventListener("input",()=>{
+  renderResult();
+  if(currentRate!==null){
+    saveHistory($("from").value,$("to").value,
+      Number($("amount").value),currentRate,currentDate);
+  }
+});
 $("swap").addEventListener("click",()=>{
-  const oldFrom=$("from").value;
-  const oldTo=$("to").value;
-  $("from").value=oldTo;
-  $("to").value=oldFrom;
-  $("search-from").value="";
-  $("search-to").value="";
-  currentRate=null;
-  updateRates();
+  const a=$("from").value,b=$("to").value;
+  $("from").value=b;$("to").value=a;
+  $("search-from").value="";$("search-to").value="";
+  currentRate=null;updateFavoriteButton();updateRates();
 });
-
 $("refresh").addEventListener("click",updateRates);
-
+$("favorite-button").addEventListener("click",addFavorite);
+$("clear-history").addEventListener("click",()=>{
+  writeStorage(STORAGE.history,[]);
+  renderHistory();
+  $("status").textContent=translations[language].cleared;
+});
 $("search-from").addEventListener("input",()=>{
   filterCurrencies("search-from","from");
-  currentRate=null;
-  updateRates();
+  currentRate=null;updateFavoriteButton();updateRates();
 });
-
 $("search-to").addEventListener("input",()=>{
   filterCurrencies("search-to","to");
-  currentRate=null;
-  updateRates();
+  currentRate=null;updateFavoriteButton();updateRates();
 });
-
 $("copy").addEventListener("click",async()=>{
   const text=$("result").textContent;
-  if(!currentRate || text==="—") return;
-
-  try {
+  if(currentRate===null||text==="—")return;
+  try{
     await navigator.clipboard.writeText(text);
     $("status").textContent=translations[language].copied;
-  } catch {
+  }catch{
     $("status").textContent=translations[language].copyError;
   }
 });
 
-// Detecta el idioma del dispositivo si está entre los disponibles.
-function detectLanguage() {
-  const device=(navigator.language||"es").slice(0,2).toLowerCase();
-  return translations[device]?device:"es";
+function detectLanguage(){
+  const code=(navigator.language||"es").slice(0,2).toLowerCase();
+  return translations[code]?code:"es";
 }
-
 $("language").value=detectLanguage();
 setLanguage($("language").value);
 updateRates();
