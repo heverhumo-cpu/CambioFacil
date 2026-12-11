@@ -431,6 +431,46 @@ footer:"Informações sobre moedas",date:"Cotação de",one:"1",
 offline:"Exibindo a última cotação salva.",historyDate:"Consulta"
 }
 };
+  
+const offlineMessages = {
+  es: {
+    saved: "Sin conexión. Última cotización guardada:",
+    missing: "Sin conexión. No hay una cotización guardada para esta pareja."
+  },
+  pl: {
+    saved: "Brak połączenia. Ostatni zapisany kurs:",
+    missing: "Brak połączenia. Nie zapisano kursu dla tej pary."
+  },
+  en: {
+    saved: "Offline. Last saved exchange rate:",
+    missing: "Offline. No saved rate is available for this pair."
+  },
+  uk: {
+    saved: "Немає з'єднання. Останній збережений курс:",
+    missing: "Немає з'єднання. Для цієї пари немає збереженого курсу."
+  },
+  ru: {
+    saved: "Нет подключения. Последний сохранённый курс:",
+    missing: "Нет подключения. Для этой пары нет сохранённого курса."
+  },
+  fr: {
+    saved: "Hors ligne. Dernier taux enregistré :",
+    missing: "Hors ligne. Aucun taux enregistré pour cette paire."
+  },
+  de: {
+    saved: "Offline. Letzter gespeicherter Wechselkurs:",
+    missing: "Offline. Für dieses Währungspaar ist kein Kurs gespeichert."
+  },
+  it: {
+    saved: "Offline. Ultimo tasso salvato:",
+    missing: "Offline. Nessun tasso salvato per questa coppia."
+  },
+  pt: {
+    saved: "Sem conexão. Última cotação salva:",
+    missing: "Sem conexão. Não há cotação salva para este par."
+  }
+};
+
 
 const $=id=>document.getElementById(id);
 let language="es";
@@ -711,13 +751,21 @@ async function updateRates(){
     renderResult();
     const amount=Number($("amount").value);
     saveHistory(base,quote,amount,currentRate,currentDate);
-    $("status").textContent=data.offline?
-      translations[language].offline:translations[language].updated;
-  }catch{
-    currentRate=null;currentDate=null;
+    $("status").textContent=data.offline
+  ? `${offlineMessages[language].saved} ${data.date}`
+  : translations[language].updated;
+    }catch{
+    currentRate=null;
+    currentDate=null;
     $("result").textContent="—";
-    $("rate").textContent=translations[language].missing;
-    $("status").textContent=translations[language].error;
+
+    if (!navigator.onLine) {
+      $("rate").textContent=offlineMessages[language].missing;
+      $("status").textContent="";
+    } else {
+      $("rate").textContent=translations[language].missing;
+      $("status").textContent=translations[language].error;
+    }
   }finally{
     loading=false;$("refresh").disabled=false;
     updateFavoriteButton();
