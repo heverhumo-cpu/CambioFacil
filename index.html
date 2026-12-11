@@ -781,8 +781,9 @@ $("from").addEventListener("change",()=>{
 $("to").addEventListener("change",()=>{
   currentRate=null;updateFavoriteButton();updateRates();
 });
-$("amount").addEventListener("input",()=>{
-  renderResult();
+$("amount").addEventListener("input",renderResult);
+
+$("amount").addEventListener("change",()=>{
   if(currentRate!==null){
     saveHistory($("from").value,$("to").value,
       Number($("amount").value),currentRate,currentDate);
